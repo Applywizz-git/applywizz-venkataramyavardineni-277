@@ -29,8 +29,8 @@ const robotoFlex = Roboto_Flex({
 });
 
 export const metadata: Metadata = {
-    title: 'Portfolio - Tajmirul Islam',
-    description: 'Personal portfolio of Tajmirul Islam',
+    title: 'Portfolio - Venkata Ramya Vardineni',
+    description: 'Personal portfolio of Venkata Ramya Vardineni',
 };
 
 export default function RootLayout({

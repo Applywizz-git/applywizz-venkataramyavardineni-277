@@ -5,6 +5,7 @@ import { GENERAL_INFO } from '@/lib/data';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import Image from 'next/image';
 import React from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -37,28 +38,26 @@ const Banner = () => {
         <section className="relative overflow-hidden" id="banner">
             <ArrowAnimation />
             <div
-                className="container h-[100svh] min-h-[530px] max-md:pb-10 flex justify-between items-center max-md:flex-col"
+                className="container h-[100svh] min-h-[600px] max-md:pb-10 flex flex-col md:flex-row justify-between items-center gap-10"
                 ref={containerRef}
             >
-                <div className="max-md:grow max-md:flex flex-col justify-center items-start max-w-[544px]">
+                <div className="md:grow flex flex-col justify-center items-start max-w-[544px]">
                     <h1 className="banner-title slide-up-and-fade leading-[.95] text-6xl sm:text-[80px] font-anton">
-                        <span className="text-primary">FRONTEND</span>
-                        <br /> <span className="ml-4">DEVELOPER</span>
+                        <span className="text-primary">AI/ML</span>
+                        <br /> <span className="ml-4">ENGINEER</span>
                     </h1>
                     <p className="banner-description slide-up-and-fade mt-6 text-lg text-muted-foreground">
                         Hi! I&apos;m{' '}
                         <span className="font-medium text-foreground">
-                            Tajmirul
+                            Venkata Ramya
                         </span>
-                        . A creative Frontend Developer with 3+ years of
-                        experience in building high-performance, scalable, and
-                        responsive web solutions.
+                        . An AI/ML Engineer with 4+ years of experience building and deploying production-grade machine learning and Generative AI solutions.
                     </p>
                     <Button
                         as="link"
                         target="_blank"
                         rel="noopener noreferrer"
-                        href={GENERAL_INFO.upworkProfile}
+                        href={`mailto:${GENERAL_INFO.email}`}
                         variant="primary"
                         className="mt-9 banner-button slide-up-and-fade"
                     >
@@ -66,28 +65,40 @@ const Banner = () => {
                     </Button>
                 </div>
 
-                <div className="md:absolute bottom-[10%] right-[4%] flex md:flex-col gap-4 md:gap-8 text-center md:text-right">
+                <div className="relative slide-up-and-fade flex-shrink-0">
+                    <div className="relative size-[300px] sm:size-[400px] rounded-full overflow-hidden border-2 border-primary/20">
+                        <Image
+                            src={GENERAL_INFO.profileImg || '/profile_image.png'}
+                            alt="Venkata Ramya"
+                            fill
+                            className="object-cover"
+                            priority
+                        />
+                    </div>
+                </div>
+
+                <div className="md:absolute bottom-[5%] right-[4%] flex md:flex-col gap-4 md:gap-8 text-center md:text-right">
                     <div className="slide-up-and-fade">
                         <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            3+
+                            4+
                         </h5>
-                        <p className="text-muted-foreground">
+                        <p className="text-muted-foreground text-sm uppercase">
                             Years of Experience
                         </p>
                     </div>
                     <div className="slide-up-and-fade">
                         <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            7+
+                            10+
                         </h5>
-                        <p className="text-muted-foreground">
-                            Completed Projects
+                        <p className="text-muted-foreground text-sm uppercase">
+                            ML Projects
                         </p>
                     </div>
                     <div className="slide-up-and-fade">
                         <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
                             10K+
                         </h5>
-                        <p className="text-muted-foreground">Hours Worked</p>
+                        <p className="text-muted-foreground text-sm uppercase">Hours Worked</p>
                     </div>
                 </div>
             </div>
